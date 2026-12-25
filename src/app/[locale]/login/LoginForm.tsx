@@ -6,6 +6,7 @@ import { useActionState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { RequiredMark } from '@/components/ui/RequiredMark';
+import { Link } from '@/i18n/navigation';
 import { signInAction, type SignInState } from '@/lib/auth/actions';
 
 const INITIAL_STATE: SignInState = { error: null };
@@ -44,6 +45,11 @@ export function LoginForm() {
           required
           className="mt-1"
         />
+        <p className="mt-1 text-right">
+          <Link href="/forgot-password" className="text-brand-blue-deep text-caption underline">
+            {t('auth.forgotPassword')}
+          </Link>
+        </p>
       </div>
 
       {state.error ? (

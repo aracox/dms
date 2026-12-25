@@ -102,7 +102,17 @@
     "passwordChangeFailed": "Could not change the password. Please try again.",
     "mustChangePasswordTitle": "Set a new password",
     "mustChangePasswordSubtitle": "You must set your own password before continuing.",
-    "passwordChangedSignInAgain": "Password changed. Please sign in again."
+    "passwordChangedSignInAgain": "Password changed. Please sign in again.",
+    "forgotPassword": "Forgot password?",
+    "forgotPasswordTitle": "Forgot password",
+    "forgotPasswordSubtitle": "Enter your email and we will send you a link to set a new password.",
+    "emailRequired": "Please enter your email",
+    "sendResetLink": "Send reset link",
+    "sendingResetLink": "Sending...",
+    "resetLinkSent": "If this email has an account, we have sent a link to set a new password. Please check your inbox.",
+    "resetLinkFailed": "Could not send the email. Please try again later.",
+    "resetLinkInvalid": "This reset link is invalid or has expired. Please request a new one.",
+    "backToSignIn": "Back to sign in"
   },
   "roles": {
     "owner": "Owner",

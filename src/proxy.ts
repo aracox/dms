@@ -9,7 +9,7 @@ import { env } from '@/lib/env';
 const handleI18n = createIntlMiddleware(routing);
 
 /** Reachable without a session. Everything else requires one. */
-const PUBLIC_PATHS = ['/login'];
+const PUBLIC_PATHS = ['/login', '/forgot-password'];
 
 /**
  * Runs the locale middleware first, then refreshes the Supabase session on the

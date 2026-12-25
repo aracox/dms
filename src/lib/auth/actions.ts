@@ -1,8 +1,10 @@
 'use server';
 
 import { getLocale } from 'next-intl/server';
+import { headers } from 'next/headers';
 
 import { redirect } from '@/i18n/navigation';
+import { env } from '@/lib/env';
 import { createClient } from '@/lib/supabase/server';
 
 export interface SignInState {
@@ -91,6 +93,42 @@ export async function changePasswordAction(
   // redirect() throws. This return exists only because next-intl does not type
   // it as `never`.
   return { error: null };
+}
+
+export interface ForgotPasswordState {
+  error: string | null;
+  sent: boolean;
+}
+
+/**
+ * Emails a password-reset link. The link lands on /api/auth/confirm, which
+ * signs the user in and sends them to /change-password.
+ *
+ * Reports "sent" whether or not the email has an account: Supabase does not
+ * say, and the form must not either.
+ *
+ * The link's base is the request's own origin, so it works on localhost and
+ * every Vercel domain without config. Next.js rejects a Server Action whose
+ * Origin does not match its Host, and Supabase only honours redirect URLs on
+ * its allow-list, so a forged Origin cannot point the link elsewhere.
+ */
+export async function forgotPasswordAction(
+  _previous: ForgotPasswordState,
+  formData: FormData,
+): Promise<ForgotPasswordState> {
+  const email = String(formData.get('email') ?? '').trim();
+  if (!email) return { error: 'auth.emailRequired', sent: false };
+
+  const locale = await getLocale();
+  const origin = (await headers()).get('origin') ?? env.NEXT_PUBLIC_SITE_URL;
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${origin}/api/auth/confirm?locale=${locale}`,
+  });
+
+  if (error) return { error: 'auth.resetLinkFailed', sent: false };
+  return { error: null, sent: true };
 }
 
 export async function signOutAction() {
