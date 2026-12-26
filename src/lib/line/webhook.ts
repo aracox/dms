@@ -22,8 +22,10 @@ function linkedMessage(fullName: string): string {
 
 /**
  * 'follow': tenant just added the Official Account -- ask for their code.
- * 'message' (text): if it matches an unlinked tenant's line_link_code,
- * link this userId to that tenant and clear the code. Anything else (typo,
+ * 'message' (text): from an already-linked tenant, no reply -- it is a
+ * message for staff. Otherwise, if it matches an unlinked tenant's
+ * line_link_code, link this userId to that tenant and clear the code.
+ * Anything else (typo,
  * already-used code, a stranger messaging the bot) gets a generic reply --
  * never anything that could leak which codes are valid.
  */
@@ -40,6 +42,15 @@ export async function handleLineEvent(
   }
 
   if (event.type !== 'message' || event.message?.type !== 'text') return;
+
+  // A linked tenant is talking to the dorm, not sending a code: stay quiet and
+  // leave the message for staff in the Official Account's chat.
+  const { data: linked } = await admin
+    .from('tenants')
+    .select('id')
+    .eq('line_user_id', userId)
+    .maybeSingle();
+  if (linked) return;
 
   const code = event.message.text?.trim().toUpperCase();
   if (!code) return;
