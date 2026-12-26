@@ -42,7 +42,8 @@
     "monthlyWorkflow": "Monthly workflow",
     "financeInsights": "Finance & insights",
     "system": "Administration",
-    "accountMenu": "Account menu"
+    "accountMenu": "Account menu",
+    "lineInbox": "LINE inbox"
   },
   "common": {
     "previousPage": "Previous",
@@ -906,5 +907,28 @@
     "noRoomsMatch": "No room matches this search for {month}.",
     "category": "Category",
     "allCategories": "All categories"
+  },
+  "inbox": {
+    "title": "LINE inbox",
+    "subtitle": "Messages from tenants who have linked LINE",
+    "quota": "{used} of {limit} messages sent this month",
+    "quotaUnlimited": "{used} messages sent this month",
+    "empty": "No messages yet",
+    "room": "Room {room}",
+    "unread": "{count} new",
+    "dormPrefix": "Dorm",
+    "automatic": "Automatic reminder",
+    "back": "← Back to LINE inbox",
+    "notLinked": "This tenant has unlinked LINE, so replies cannot be sent.",
+    "mediaAndOaNote": "Stickers, photos, and replies typed in LINE Official Account Manager can only be seen in the LINE OA app.",
+    "kind": {
+      "sticker": "Sent a sticker",
+      "image": "Sent a photo",
+      "video": "Sent a video",
+      "audio": "Sent a voice message",
+      "file": "Sent a file",
+      "location": "Sent a location",
+      "other": "Sent another kind of message"
+    }
   }
 }

@@ -42,7 +42,8 @@
     "monthlyWorkflow": "งานประจำเดือน",
     "financeInsights": "การเงินและรายงาน",
     "system": "การดูแลระบบ",
-    "accountMenu": "เมนูบัญชี"
+    "accountMenu": "เมนูบัญชี",
+    "lineInbox": "ข้อความ LINE"
   },
   "common": {
     "previousPage": "ก่อนหน้า",
@@ -906,5 +907,28 @@
     "noRoomsMatch": "ไม่พบห้องที่ตรงกับการค้นหาใน{month}",
     "category": "หมวด",
     "allCategories": "ทุกหมวด"
+  },
+  "inbox": {
+    "title": "ข้อความ LINE",
+    "subtitle": "ข้อความจากผู้เช่าที่เชื่อมต่อ LINE แล้ว",
+    "quota": "ส่งไปแล้ว {used} จาก {limit} ข้อความในเดือนนี้",
+    "quotaUnlimited": "ส่งไปแล้ว {used} ข้อความในเดือนนี้",
+    "empty": "ยังไม่มีข้อความ",
+    "room": "ห้อง {room}",
+    "unread": "{count} ใหม่",
+    "dormPrefix": "หอพัก",
+    "automatic": "แจ้งเตือนอัตโนมัติ",
+    "back": "← กลับไปที่ข้อความ LINE",
+    "notLinked": "ผู้เช่านี้ยกเลิกการเชื่อมต่อ LINE แล้ว จึงส่งข้อความตอบกลับไม่ได้",
+    "mediaAndOaNote": "ดูสติกเกอร์ รูปภาพ และข้อความที่ตอบจาก LINE Official Account Manager ได้ในแอป LINE OA เท่านั้น",
+    "kind": {
+      "sticker": "ส่งสติกเกอร์",
+      "image": "ส่งรูปภาพ",
+      "video": "ส่งวิดีโอ",
+      "audio": "ส่งข้อความเสียง",
+      "file": "ส่งไฟล์",
+      "location": "ส่งตำแหน่งที่ตั้ง",
+      "other": "ส่งข้อความประเภทอื่น"
+    }
   }
 }

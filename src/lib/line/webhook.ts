@@ -3,7 +3,7 @@ import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { replyLineMessage } from '@/lib/line/client';
-import type { Database } from '@/types/database';
+import type { Database, LineMessageKind } from '@/types/database';
 
 export interface LineWebhookEvent {
   type: string;
@@ -20,14 +20,29 @@ function linkedMessage(fullName: string): string {
   return `เชื่อมต่อสำเร็จ! ระบบจะแจ้งเตือนบิลและสัญญาเช่าให้คุณ ${fullName} ทาง LINE นี้`;
 }
 
+const STORED_KINDS: readonly LineMessageKind[] = [
+  'text',
+  'sticker',
+  'image',
+  'video',
+  'audio',
+  'file',
+  'location',
+];
+
+/** LINE's message type as an inbox kind; anything new from LINE is 'other'. */
+export function lineMessageKind(type: string): LineMessageKind {
+  return (STORED_KINDS as readonly string[]).includes(type) ? (type as LineMessageKind) : 'other';
+}
+
 /**
  * 'follow': tenant just added the Official Account -- ask for their code.
- * 'message' (text): from an already-linked tenant, no reply -- it is a
- * message for staff. Otherwise, if it matches an unlinked tenant's
- * line_link_code, link this userId to that tenant and clear the code.
- * Anything else (typo,
- * already-used code, a stranger messaging the bot) gets a generic reply --
- * never anything that could leak which codes are valid.
+ * 'message' from an already-linked tenant: saved to the inbox, no automatic
+ * reply -- it is a message for staff. Otherwise a text message that matches
+ * an unlinked tenant's line_link_code links this userId to that tenant and
+ * clears the code. Anything else (typo, already-used code, a stranger
+ * messaging the bot) gets a generic reply -- never anything that could leak
+ * which codes are valid.
  */
 export async function handleLineEvent(
   admin: SupabaseClient<Database>,
@@ -41,16 +56,27 @@ export async function handleLineEvent(
     return;
   }
 
-  if (event.type !== 'message' || event.message?.type !== 'text') return;
+  if (event.type !== 'message' || !event.message) return;
 
-  // A linked tenant is talking to the dorm, not sending a code: stay quiet and
-  // leave the message for staff in the Official Account's chat.
+  // A linked tenant is talking to the dorm, not sending a code: keep the
+  // message for staff and stay quiet.
   const { data: linked } = await admin
     .from('tenants')
     .select('id')
     .eq('line_user_id', userId)
     .maybeSingle();
-  if (linked) return;
+  if (linked) {
+    const kind = lineMessageKind(event.message.type);
+    await admin.from('line_messages').insert({
+      tenant_id: linked.id,
+      direction: 'in',
+      kind,
+      text: kind === 'text' ? (event.message.text ?? '') : null,
+    });
+    return;
+  }
+
+  if (event.message.type !== 'text') return;
 
   const code = event.message.text?.trim().toUpperCase();
   if (!code) return;

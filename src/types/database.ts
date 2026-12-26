@@ -183,6 +183,36 @@ export type LineReminderSentRow = {
   sent_at: string;
 };
 
+export type LineMessageDirection = 'in' | 'out';
+export type LineMessageKind =
+  'text' | 'sticker' | 'image' | 'video' | 'audio' | 'file' | 'location' | 'other';
+
+/** Row in line_messages (0049) -- the in-app LINE inbox log. */
+export type LineMessageRow = {
+  id: string;
+  tenant_id: string;
+  direction: LineMessageDirection;
+  kind: LineMessageKind;
+  text: string | null;
+  sent_by: string | null;
+  read_at: string | null;
+  is_test: boolean;
+  created_at: string;
+};
+
+/** Row in v_line_conversations (0049) -- one per tenant with LINE messages. */
+export type LineConversationRow = {
+  tenant_id: string;
+  full_name: string;
+  room_id: string | null;
+  room_number: string | null;
+  last_direction: LineMessageDirection;
+  last_kind: LineMessageKind;
+  last_text: string | null;
+  last_at: string;
+  unread_count: number;
+};
+
 /** Tracks files under the tenant-documents storage bucket (0008). */
 export type TenantDocumentRow = {
   id: string;
@@ -732,6 +762,15 @@ export type Database = {
         },
         NoWrites
       >;
+      line_messages: TableDef<
+        LineMessageRow,
+        Partial<Omit<LineMessageRow, 'id' | 'created_at' | 'is_test'>> & {
+          tenant_id: string;
+          direction: LineMessageDirection;
+          kind: LineMessageKind;
+        },
+        { read_at?: string | null }
+      >;
       contracts: TableDef<
         ContractRow,
         Partial<Writable<ContractRow, 'id'>> & {
@@ -857,6 +896,7 @@ export type Database = {
     };
     Views: {
       v_room_board: ViewDef<RoomBoardRow>;
+      v_line_conversations: ViewDef<LineConversationRow>;
       report_rooms: ViewDef<ReportRoomRow>;
       report_room_summary: ViewDef<RoomSummaryRow>;
       report_room_summary_by_segment: ViewDef<RoomSummaryBySegmentRow>;

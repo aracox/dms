@@ -138,6 +138,17 @@ export function formatDate(date: IsoDate | null | undefined, locale: 'th' | 'en'
   );
 }
 
+/** Display a timestamp as Bangkok date and time, e.g. '25 ธ.ค. 2569 23:05' / '25 Dec 2026, 23:05'. */
+export function formatDateTime(timestamp: string | null | undefined, locale: 'th' | 'en'): string {
+  if (!timestamp) return '-';
+  const intlLocale = locale === 'th' ? 'th-TH-u-ca-buddhist' : 'en-GB';
+  return new Intl.DateTimeFormat(intlLocale, {
+    timeZone: BANGKOK_TZ,
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(new Date(timestamp));
+}
+
 /** Display a billing month, e.g. 'ส.ค. 2569' / 'Aug 2026'. */
 export function formatBillingMonth(month: IsoDate | null | undefined, locale: 'th' | 'en'): string {
   if (!month) return '-';

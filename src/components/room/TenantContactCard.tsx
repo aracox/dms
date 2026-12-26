@@ -4,99 +4,17 @@ import { CheckCircle2, Lock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
 
+import { LineMessageForm } from '@/components/line/LineMessageForm';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardBody, CardHeader } from '@/components/ui/Card';
-import { Textarea } from '@/components/ui/Input';
 import type { Locale } from '@/i18n/routing';
-import {
-  generateLineLinkCodeAction,
-  sendLineMessageAction,
-  unlinkLineAction,
-} from '@/lib/tenants/actions';
+import { generateLineLinkCodeAction, unlinkLineAction } from '@/lib/tenants/actions';
 import { formatDate } from '@/lib/utils/date';
 import type { ContractRow, TenantRow } from '@/types/database';
 
 import { ContractPeriodField } from './ContractPeriodField';
 import { ContractOccupantsField, occupantsHint, TenantContactField } from './EditableTenantFields';
-
-/**
- * Free-form message to a linked tenant's LINE. Controlled, so a failed send
- * keeps what was typed; cleared only once LINE accepts it.
- */
-function LineMessageForm({ tenantId }: { tenantId: string }) {
-  const t = useTranslations();
-  const [message, setMessage] = useState('');
-  const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [sent, setSent] = useState(false);
-
-  async function handleSend() {
-    setPending(true);
-    setError(null);
-    setSent(false);
-
-    const formData = new FormData();
-    formData.set('tenant_id', tenantId);
-    formData.set('message', message);
-
-    const result = await sendLineMessageAction({ error: null }, formData);
-    setPending(false);
-    if (result.error) {
-      setError(result.error);
-      return;
-    }
-    setMessage('');
-    setSent(true);
-  }
-
-  const inputId = `line-message-${tenantId}`;
-
-  return (
-    <div className="mt-3 space-y-1">
-      <label htmlFor={inputId} className="text-ink-subtle text-caption block">
-        {t('tenant.lineSendMessage')}
-      </label>
-      <Textarea
-        id={inputId}
-        rows={3}
-        maxLength={5000}
-        value={message}
-        onChange={(event) => {
-          setMessage(event.target.value);
-          setSent(false);
-        }}
-        disabled={pending}
-      />
-      <p className="text-ink-subtle text-caption">{t('tenant.lineQuotaNote')}</p>
-      <div className="flex flex-wrap items-center gap-2">
-        <Button
-          type="button"
-          variant="primary"
-          size="sm"
-          onClick={handleSend}
-          disabled={pending || !message.trim()}
-        >
-          {pending ? t('tenant.lineSending') : t('tenant.lineSend')}
-        </Button>
-        {sent ? (
-          <span
-            role="status"
-            className="text-brand-green-deep text-caption flex items-center gap-1"
-          >
-            <CheckCircle2 size={12} aria-hidden="true" />
-            {t('tenant.lineMessageSent')}
-          </span>
-        ) : null}
-      </div>
-      {error ? (
-        <p role="alert" className="text-brand-red-deep text-caption">
-          {t(error)}
-        </p>
-      ) : null}
-    </div>
-  );
-}
 
 /**
  * LINE link status: linked badge (with unlink, for a changed or wrong

@@ -61,6 +61,12 @@ export const NAV_SECTIONS: NavSection[] = [
         icon: 'Wrench',
         permission: 'maintenance:read',
       },
+      {
+        href: '/inbox',
+        labelKey: 'lineInbox',
+        icon: 'MessageCircle',
+        permission: 'tenants:write',
+      },
     ],
   },
   {

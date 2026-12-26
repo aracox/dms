@@ -216,5 +216,31 @@ export async function sendLineMessageAction(
 
   const result = await sendLinePushMessage(tenant.line_user_id, text);
   if (!result.ok) return { error: 'tenant.lineMessageFailed' };
+
+  // Logged for the inbox. LINE already has the message, so a failed log is
+  // not reported as a failed send.
+  if (profile) {
+    await supabase.from('line_messages').insert({
+      tenant_id: tenantId,
+      direction: 'out',
+      kind: 'text',
+      text,
+      sent_by: profile.id,
+    });
+  }
   return { error: null };
+}
+
+/** Marks a tenant's incoming LINE messages read, once staff have the thread open. */
+export async function markLineThreadReadAction(tenantId: string): Promise<void> {
+  const profile = await getCurrentProfile();
+  assertCan(profile?.role, 'tenants:write');
+
+  const supabase = await createClient();
+  await supabase
+    .from('line_messages')
+    .update({ read_at: new Date().toISOString() })
+    .eq('tenant_id', tenantId)
+    .eq('direction', 'in')
+    .is('read_at', null);
 }

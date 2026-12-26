@@ -9,6 +9,7 @@ import {
   daysBetween,
   dueDateFor,
   invoiceDueDate,
+  formatDateTime,
   formatMonthName,
   formatYear,
   isPastDue,
@@ -129,5 +130,21 @@ describe('invoiceDueDate', () => {
     // Issued 20 Nov for November, due day 5: the 5th has passed.
     expect(invoiceDueDate('2026-11-01', 5, '2026-11-20')).toBe('2026-11-25');
     expect(invoiceDueDate('2026-11-01', 5, '2026-11-29')).toBe('2026-12-04');
+  });
+});
+
+describe('formatDateTime', () => {
+  it('shows a late-evening UTC timestamp on the next Bangkok day', () => {
+    // 16:05 UTC on 25 Dec is 23:05 in Bangkok; 17:30 UTC is 00:30 on the 26th.
+    expect(formatDateTime('2026-12-25T16:05:00Z', 'en')).toBe('25 Dec 2026, 23:05');
+    expect(formatDateTime('2026-12-25T17:30:00Z', 'en')).toBe('26 Dec 2026, 00:30');
+  });
+
+  it('uses the Buddhist year for Thai', () => {
+    expect(formatDateTime('2026-12-25T16:05:00Z', 'th')).toContain('2569');
+  });
+
+  it('shows a dash for a missing timestamp', () => {
+    expect(formatDateTime(null, 'th')).toBe('-');
   });
 });

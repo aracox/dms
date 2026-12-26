@@ -10,7 +10,8 @@ const CONTRACT_EXPIRING_DAYS_AHEAD = 30;
 /**
  * Daily sweep: reminds tenants (who have linked LINE) of an invoice due
  * soon or a contract expiring soon, each exactly once -- line_reminders_sent
- * is the dedup log. Triggered by Vercel Cron (see vercel.json), same
+ * is the dedup log. Each one sent is also logged to the LINE inbox
+ * (line_messages). Triggered by Vercel Cron (see vercel.json), same
  * CRON_SECRET bearer-token auth as the overdue-invoice sweep.
  */
 export async function GET(request: Request) {
@@ -44,6 +45,9 @@ export async function GET(request: Request) {
         entity_id: invoice.invoice_id,
         tenant_id: invoice.tenant_id,
       });
+      await admin
+        .from('line_messages')
+        .insert({ tenant_id: invoice.tenant_id, direction: 'out', kind: 'text', text });
       sent += 1;
     } else {
       failed.push(`invoice ${invoice.invoice_id}: ${result.error}`);
@@ -62,6 +66,9 @@ export async function GET(request: Request) {
         entity_id: contract.contract_id,
         tenant_id: contract.tenant_id,
       });
+      await admin
+        .from('line_messages')
+        .insert({ tenant_id: contract.tenant_id, direction: 'out', kind: 'text', text });
       sent += 1;
     } else {
       failed.push(`contract ${contract.contract_id}: ${result.error}`);

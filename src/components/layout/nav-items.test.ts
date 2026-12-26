@@ -12,7 +12,7 @@ describe('main navigation', () => {
     ).toEqual([
       { section: null, routes: ['/dashboard', '/floor-plan', '/rooms'] },
       { section: 'monthlyWorkflow', routes: ['/meters', '/billing', '/payments', '/refunds'] },
-      { section: 'operations', routes: ['/access-cards', '/maintenance'] },
+      { section: 'operations', routes: ['/access-cards', '/maintenance', '/inbox'] },
       { section: 'financeInsights', routes: ['/expenses', '/reports'] },
     ]);
   });

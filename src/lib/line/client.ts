@@ -63,3 +63,30 @@ export async function replyLineMessage(
 ): Promise<{ ok: boolean; error?: string }> {
   return postLineMessage('reply', { replyToken, messages: [{ type: 'text', text }] });
 }
+
+/**
+ * This month's push allowance and how much of it is used, or null when LINE
+ * is not configured or does not answer. `limit` is null on a plan without one.
+ */
+export async function getLineMessageQuota(): Promise<{
+  limit: number | null;
+  used: number;
+} | null> {
+  const token = process.env.LINE_CHANNEL_ACCESS_TOKEN;
+  if (!token) return null;
+
+  const headers = { Authorization: `Bearer ${token}` };
+  try {
+    const [quota, consumption] = await Promise.all([
+      fetch(`${LINE_API_BASE}/quota`, { headers, cache: 'no-store' }),
+      fetch(`${LINE_API_BASE}/quota/consumption`, { headers, cache: 'no-store' }),
+    ]);
+    if (!quota.ok || !consumption.ok) return null;
+
+    const { type, value } = (await quota.json()) as { type: 'none' | 'limited'; value?: number };
+    const { totalUsage } = (await consumption.json()) as { totalUsage: number };
+    return { limit: type === 'limited' ? (value ?? null) : null, used: totalUsage };
+  } catch {
+    return null;
+  }
+}

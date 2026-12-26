@@ -9,6 +9,7 @@ import {
   HandCoins,
   LayoutDashboard,
   Map,
+  MessageCircle,
   ReceiptText,
   Wallet,
   Wrench,
@@ -35,6 +36,7 @@ const ICONS: Record<string, LucideIcon> = {
   HandCoins,
   ChartColumn,
   Wallet,
+  MessageCircle,
 };
 
 export function Sidebar({ role, onNavigate }: { role: AppRole | null; onNavigate?: () => void }) {
