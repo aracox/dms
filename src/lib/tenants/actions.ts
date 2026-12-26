@@ -4,6 +4,7 @@ import { randomInt } from 'node:crypto';
 
 import { revalidatePath } from 'next/cache';
 
+import { sendLinePushMessage } from '@/lib/line/client';
 import { assertCan } from '@/lib/permissions';
 import { createClient, getCurrentProfile } from '@/lib/supabase/server';
 import { tenantContactSchema } from '@/lib/validation/schemas';
@@ -12,6 +13,8 @@ import { tenantContactSchema } from '@/lib/validation/schemas';
 const LINE_LINK_CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const LINE_LINK_CODE_LENGTH = 6;
 const UNIQUE_VIOLATION = '23505';
+/** LINE's limit for one text message. */
+const LINE_TEXT_MAX_LENGTH = 5000;
 
 function generateLineLinkCode(): string {
   let code = '';
@@ -178,5 +181,40 @@ export async function unlinkLineAction(
   if (error) return { error: 'errors.generic' };
 
   if (roomId) revalidatePath(`/rooms/${roomId}`);
+  return { error: null };
+}
+
+export interface SendLineMessageState {
+  error: string | null;
+}
+
+/**
+ * Pushes a free-form text message to a linked tenant's LINE. The userId is
+ * read here, never taken from the browser, which only names the tenant.
+ * Each message counts against the Official Account's monthly push quota.
+ */
+export async function sendLineMessageAction(
+  _previous: SendLineMessageState,
+  formData: FormData,
+): Promise<SendLineMessageState> {
+  const profile = await getCurrentProfile();
+  assertCan(profile?.role, 'tenants:write');
+
+  const tenantId = String(formData.get('tenant_id') ?? '');
+  const text = String(formData.get('message') ?? '').trim();
+  if (!tenantId) return { error: 'errors.generic' };
+  if (!text) return { error: 'tenant.lineMessageRequired' };
+  if (text.length > LINE_TEXT_MAX_LENGTH) return { error: 'tenant.lineMessageTooLong' };
+
+  const supabase = await createClient();
+  const { data: tenant } = await supabase
+    .from('tenants')
+    .select('line_user_id')
+    .eq('id', tenantId)
+    .maybeSingle();
+  if (!tenant?.line_user_id) return { error: 'tenant.lineNotLinked' };
+
+  const result = await sendLinePushMessage(tenant.line_user_id, text);
+  if (!result.ok) return { error: 'tenant.lineMessageFailed' };
   return { error: null };
 }

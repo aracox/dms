@@ -411,7 +411,16 @@
     "documentsHint": "JPG, PNG, WEBP, or PDF, up to 5MB each. You can add more later.",
     "noDocuments": "No documents uploaded",
     "addDocuments": "Add document",
-    "uploadedOn": "Uploaded {date}"
+    "uploadedOn": "Uploaded {date}",
+    "lineSendMessage": "Send a LINE message",
+    "lineSend": "Send",
+    "lineSending": "Sending...",
+    "lineMessageSent": "Message sent",
+    "lineQuotaNote": "Every message counts toward the LINE Official Account monthly message quota.",
+    "lineMessageRequired": "Please type a message",
+    "lineMessageTooLong": "The message is longer than 5,000 characters",
+    "lineNotLinked": "This tenant has not linked LINE",
+    "lineMessageFailed": "Could not send the message. The monthly LINE message quota may be used up. Please try again later."
   },
   "contract": {
     "title": "Contract",

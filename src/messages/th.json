@@ -411,7 +411,16 @@
     "documentsHint": "ไฟล์ JPG, PNG, WEBP หรือ PDF ขนาดไม่เกิน 5MB ต่อไฟล์ เพิ่มเติมได้ในภายหลัง",
     "noDocuments": "ยังไม่มีเอกสารที่อัปโหลด",
     "addDocuments": "เพิ่มเอกสาร",
-    "uploadedOn": "อัปโหลดเมื่อ {date}"
+    "uploadedOn": "อัปโหลดเมื่อ {date}",
+    "lineSendMessage": "ส่งข้อความทาง LINE",
+    "lineSend": "ส่งข้อความ",
+    "lineSending": "กำลังส่ง...",
+    "lineMessageSent": "ส่งข้อความแล้ว",
+    "lineQuotaNote": "ทุกข้อความนับรวมในโควตาข้อความรายเดือนของ LINE Official Account",
+    "lineMessageRequired": "กรุณาพิมพ์ข้อความ",
+    "lineMessageTooLong": "ข้อความยาวเกิน 5,000 ตัวอักษร",
+    "lineNotLinked": "ผู้เช่านี้ยังไม่ได้เชื่อมต่อ LINE",
+    "lineMessageFailed": "ส่งข้อความไม่สำเร็จ อาจเกินโควตาข้อความรายเดือนของ LINE กรุณาลองใหม่ภายหลัง"
   },
   "contract": {
     "title": "สัญญาเช่า",
