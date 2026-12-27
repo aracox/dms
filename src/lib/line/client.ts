@@ -56,6 +56,21 @@ export async function sendLinePushMessage(
   return postLineMessage('push', { to: userId, messages: [{ type: 'text', text }] });
 }
 
+/**
+ * Pushes an image to a linked tenant. LINE fetches it from `imageUrl`, which
+ * must be public HTTPS; the same URL serves as the preview, so the image must
+ * stay under LINE's 1 MB preview limit.
+ */
+export async function sendLinePushImage(
+  userId: string,
+  imageUrl: string,
+): Promise<{ ok: boolean; error?: string }> {
+  return postLineMessage('push', {
+    to: userId,
+    messages: [{ type: 'image', originalContentUrl: imageUrl, previewImageUrl: imageUrl }],
+  });
+}
+
 /** Replies to an incoming webhook event using its one-time replyToken. */
 export async function replyLineMessage(
   replyToken: string,

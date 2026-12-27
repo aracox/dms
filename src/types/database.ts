@@ -194,6 +194,8 @@ export type LineMessageRow = {
   direction: LineMessageDirection;
   kind: LineMessageKind;
   text: string | null;
+  /** Object in the line-bills bucket, for a bill image the app sent (0051). */
+  image_path: string | null;
   sent_by: string | null;
   read_at: string | null;
   is_test: boolean;

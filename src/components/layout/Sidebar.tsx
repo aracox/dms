@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { useLineUnread } from '@/components/line/LineUnread';
+import { Badge } from '@/components/ui/Badge';
 import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import { can, type Permission } from '@/lib/permissions';
@@ -42,6 +44,7 @@ const ICONS: Record<string, LucideIcon> = {
 export function Sidebar({ role, onNavigate }: { role: AppRole | null; onNavigate?: () => void }) {
   const t = useTranslations('nav');
   const pathname = usePathname();
+  const { count: lineUnread } = useLineUnread();
 
   return (
     <nav aria-label={t('dashboard')} className="sidebar-navigation space-y-3">
@@ -84,6 +87,14 @@ export function Sidebar({ role, onNavigate }: { role: AppRole | null; onNavigate
                     >
                       <Icon size={16} aria-hidden="true" className="shrink-0" />
                       {t(item.labelKey)}
+                      {item.href === '/inbox' && lineUnread > 0 ? (
+                        <Badge tone="red" className="ml-auto">
+                          <span aria-hidden="true">{lineUnread > 99 ? '99+' : lineUnread}</span>
+                          <span className="sr-only">
+                            {t('unreadMessages', { count: lineUnread })}
+                          </span>
+                        </Badge>
+                      ) : null}
                     </Link>
                   </li>
                 );

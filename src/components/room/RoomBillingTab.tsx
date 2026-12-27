@@ -15,7 +15,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { TD, TH, Table } from '@/components/ui/Table';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import { confirmedPaid, outstanding } from '@/lib/billing/calc';
+import { confirmedPaid, OWING_INVOICE_STATUSES, outstanding } from '@/lib/billing/calc';
 import { formatAmount, formatTHB } from '@/lib/billing/money';
 import { INVOICE_EXTRA_FEE_KEYS } from '@/lib/invoices/fees';
 import { can } from '@/lib/permissions';
@@ -28,6 +28,7 @@ import { CollapsibleInvoiceCard } from './CollapsibleInvoiceCard';
 import { GenerateInvoiceForm } from './GenerateInvoiceForm';
 import { InvoiceActions } from './InvoiceActions';
 import { RecordPaymentForm } from './RecordPaymentForm';
+import { SendBillViaLine } from './SendBillViaLine';
 import { PAYMENT_TONE } from './RoomPaymentsTab';
 
 export const INVOICE_TONE: Record<InvoiceStatus, BadgeTone> = {
@@ -63,6 +64,21 @@ export async function RoomBillingTab({ detail, locale }: { detail: RoomDetail; l
   const canRecordPayment = can(profile?.role, 'payments:record');
 
   const liveInvoices = detail.invoices.filter((invoice) => invoice.status !== 'cancelled');
+
+  // A bill can go to LINE only when it is still owed and belongs to the
+  // current tenant, who has linked LINE; a past tenant's link is not loaded.
+  const lineTenantContractIds = detail.tenant?.line_user_id
+    ? new Set(
+        detail.contractHistory
+          .filter((contract) => contract.tenant_id === detail.tenant?.id)
+          .map((contract) => contract.id),
+      )
+    : new Set<string>();
+  const canSendViaLine = (invoice: (typeof detail.invoices)[number]) =>
+    canCancel &&
+    OWING_INVOICE_STATUSES.includes(invoice.status) &&
+    invoice.contract_id !== null &&
+    lineTenantContractIds.has(invoice.contract_id);
 
   const fees = Object.fromEntries(
     INVOICE_EXTRA_FEE_KEYS.map((key) => [
@@ -130,14 +146,19 @@ export async function RoomBillingTab({ detail, locale }: { detail: RoomDetail; l
               .filter(Boolean)
               .join(' · ')}
             action={
-              <InvoiceActions
-                roomId={detail.room.id}
-                invoiceId={invoice.id}
-                // A paid bill cannot be voided: the payment would stay on it, and
-                // a reissued bill would charge the tenant twice.
-                canCancel={canCancel && invoice.status !== 'cancelled' && paid === 0}
-                canDelete={canDeleteInvoices && !hasPayments}
-              />
+              <div className="flex flex-wrap items-center gap-3">
+                {canSendViaLine(invoice) ? (
+                  <SendBillViaLine invoiceId={invoice.id} invoiceNumber={invoice.invoice_number} />
+                ) : null}
+                <InvoiceActions
+                  roomId={detail.room.id}
+                  invoiceId={invoice.id}
+                  // A paid bill cannot be voided: the payment would stay on it, and
+                  // a reissued bill would charge the tenant twice.
+                  canCancel={canCancel && invoice.status !== 'cancelled' && paid === 0}
+                  canDelete={canDeleteInvoices && !hasPayments}
+                />
+              </div>
             }
           >
             <Table

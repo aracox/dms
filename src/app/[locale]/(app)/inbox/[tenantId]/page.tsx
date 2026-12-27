@@ -74,6 +74,23 @@ export default async function LineThreadPage({
                         outgoing ? 'bg-brand-blue-soft' : 'bg-surface-sunken',
                       )}
                     >
+                      {message.image_path ? (
+                        <a
+                          href={`/api/line/messages/${message.id}/image`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mb-2 block"
+                        >
+                          {/* A stored PNG served as is; next/image adds nothing here. */}
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={`/api/line/messages/${message.id}/image`}
+                            alt={message.text ?? t('inbox.kind.image')}
+                            loading="lazy"
+                            className="border-border w-60 max-w-full rounded-md border"
+                          />
+                        </a>
+                      ) : null}
                       <p className="text-ink text-body break-words whitespace-pre-wrap">
                         <LineMessageText kind={message.kind} text={message.text} />
                       </p>

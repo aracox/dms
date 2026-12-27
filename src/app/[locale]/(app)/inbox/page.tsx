@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { PageHeader } from '@/components/layout/AppShell';
 import { LineMessageText, LineQuota } from '@/components/line/LineInboxParts';
+import { LineListLive } from '@/components/line/LineThreadControls';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -78,6 +79,8 @@ export default async function LineInboxPage({ params }: { params: Promise<{ loca
           </ul>
         )}
       </Card>
+
+      <LineListLive />
     </>
   );
 }

@@ -43,7 +43,8 @@
     "financeInsights": "การเงินและรายงาน",
     "system": "การดูแลระบบ",
     "accountMenu": "เมนูบัญชี",
-    "lineInbox": "ข้อความ LINE"
+    "lineInbox": "ข้อความ LINE",
+    "unreadMessages": "{count} ข้อความใหม่"
   },
   "common": {
     "previousPage": "ก่อนหน้า",
@@ -930,5 +931,23 @@
       "location": "ส่งตำแหน่งที่ตั้ง",
       "other": "ส่งข้อความประเภทอื่น"
     }
+  },
+  "lineBill": {
+    "title": "ใบแจ้งหนี้",
+    "month": "ประจำเดือน {month}",
+    "room": "ห้อง {room}",
+    "dueDate": "กรุณาชำระภายใน {date}",
+    "payTo": "ชำระโดยโอนเข้าบัญชี",
+    "accountName": "ชื่อบัญชี {name}",
+    "inboxCaption": "ใบแจ้งหนี้ {number}",
+    "sendViaLine": "ส่งทาง LINE",
+    "previewTitle": "ตรวจสอบใบแจ้งหนี้ก่อนส่ง",
+    "previewSubtitle": "ผู้เช่าจะได้รับรูปนี้ทาง LINE",
+    "imageAlt": "ภาพใบแจ้งหนี้ {number}",
+    "send": "ส่งให้ผู้เช่า",
+    "sent": "ส่งใบแจ้งหนี้ทาง LINE แล้ว",
+    "notOwing": "ส่งได้เฉพาะใบแจ้งหนี้ที่ยังค้างชำระ",
+    "sendFailed": "ส่งใบแจ้งหนี้ไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
+    "previewFailed": "โหลดภาพใบแจ้งหนี้ไม่สำเร็จ กรุณาปิดแล้วลองใหม่"
   }
 }

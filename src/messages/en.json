@@ -43,7 +43,8 @@
     "financeInsights": "Finance & insights",
     "system": "Administration",
     "accountMenu": "Account menu",
-    "lineInbox": "LINE inbox"
+    "lineInbox": "LINE inbox",
+    "unreadMessages": "{count, plural, one {# new message} other {# new messages}}"
   },
   "common": {
     "previousPage": "Previous",
@@ -930,5 +931,23 @@
       "location": "Sent a location",
       "other": "Sent another kind of message"
     }
+  },
+  "lineBill": {
+    "title": "Bill",
+    "month": "For {month}",
+    "room": "Room {room}",
+    "dueDate": "Please pay by {date}",
+    "payTo": "Pay by bank transfer to",
+    "accountName": "Account name {name}",
+    "inboxCaption": "Bill {number}",
+    "sendViaLine": "Send via LINE",
+    "previewTitle": "Review the bill before sending",
+    "previewSubtitle": "The tenant will receive this image on LINE",
+    "imageAlt": "Bill {number} as an image",
+    "send": "Send to tenant",
+    "sent": "Bill sent on LINE",
+    "notOwing": "Only unpaid bills can be sent",
+    "sendFailed": "Could not send the bill. Please try again.",
+    "previewFailed": "Could not load the bill image. Close this and try again."
   }
 }
