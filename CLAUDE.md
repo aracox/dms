@@ -268,69 +268,76 @@ segment, and **both are always required — there is no shared fallback**.
 
 ## Design system
 
-The visual system is specified in `design/questui-DESIGN.md`. Its scales — spacing, radius,
-elevation, type ramp, and per-component state specs — are implemented as Tailwind v4 `@theme`
-tokens in `src/app/globals.css`.
+The visual system is **Joe UI v1.1**, the owner's own design system. Its reference is
+`Joe_UI_Final_Review_v1.1.0.html`, kept outside the repo. Its tokens are implemented as Tailwind v4 `@theme`
+tokens in `src/app/globals.css`. `design/questui-DESIGN.md` is superseded: do not take colours or
+fonts from it.
 
-Two deliberate deviations from that document, both load-bearing:
+- **Themes.** Light and dark. Light values live in `@theme`; the dark theme overrides the same
+  variables under `:root[data-theme='dark']`. Change a colour in both places. `data-theme` is
+  always the resolved theme. `lib/appearance` stores the choice (system / light / dark), and its
+  page-load script applies it before paint.
+- **Surfaces.** Solid by default. With Liquid Glass (`data-surface='glass'`), elements with the
+  `glass` class blur: the toolbar, sidebar, drawers and popovers. Content cards and forms stay
+  opaque. Do not put `glass` on a card.
+- **Fonts.** Inter (Latin and figures), Noto Sans Thai (Thai) and JetBrains Mono (`font-mono`, for
+  codes and numbers). All three load via `next/font/google` in `src/app/[locale]/layout.tsx`.
+  Weights 400–700 are loaded; add a weight there before using a new one. Reference fonts
+  through the CSS variables, never by family name.
 
-1. **Palette.** The doc specifies gold / deep red / royal purple on dark brown. The app uses the
-   owner's vintage reference instead (teal-navy, vermilion, brown, sage, cream — see Brand
-   colors). Do not introduce the doc's hex values.
-2. **Fonts.** The doc specifies Cinzel + Spectral. The app uses **Prompt** for headings and body,
-   self-hosted from `assets/fonts/` via `next/font/local` (`--font-prompt`), and **Google Sans
-   Code** for `--font-mono` via `next/font/google`. Prompt carries both Thai and Latin glyphs, so
-   one typeface sets both scripts.
+  The PDFs (contract, receipt) and the LINE bill image embed their own font, Sarabun, so
+  changing the web font does not change them. The bill image repeats the light palette in
+  `lib/line/bill-image.ts`; keep it in step.
 
-   - **Prompt is loaded as separate files per weight (400, 500, 600).** A weight with no file
-     gets faux-bolded or snapped to a neighbour — add the file to `src/app/[locale]/layout.tsx`
-     before using a new weight anywhere.
-   - Fonts must be referenced through the CSS variable, never by family name — naming `'Prompt'`
-     as a string bypasses the self-hosted font and only works where it happens to be installed.
-
-   The PDFs (contract, receipt) embed their own font, Sarabun, via `lib/pdf/registerFonts.ts` —
-   changing the web font does not change them.
+- **Selection.** Joe UI marks what is selected with a soft fill (`bg-brand-blue-soft`) plus the
+  champagne/bronze `selection` colour, either as a 3px inset line or as an edge. Only one number
+  per screen gets the gold `text-hero` (the dashboard's collection figure).
 
 Use the tokens, not ad-hoc values:
 
 - Type: `text-display`, `text-h1`–`text-h4`, `text-body-lg`, `text-body`, `text-body-sm`,
   `text-caption`, `text-code`. Headings and UI labels also take `font-display`.
-- Radius: `rounded-sm` (4px, chips) · `rounded-md` (6px, controls) · `rounded-lg` (8px, cards and
-  overlays) · `rounded-xl` (12px, panels).
+- Radius (Joe UI): `rounded-sm` (4px) · `rounded-md` (8px, controls) · `rounded-lg` (12px,
+  cards and panels) · `rounded-xl` (16px, large overlays).
 - Elevation: `shadow-sm` → `shadow-xl`, plus `shadow-glow` reserved for active/selected.
-- Spacing: the 8px base unit maps onto Tailwind's default scale (`2` = 8px, `4` = 16px, `6` = 24px).
+- Spacing: Joe UI's 4px base maps onto Tailwind's default scale (`1` = 4px, `2` = 8px, `4` = 16px).
 - The type tokens are registered as font sizes in `lib/utils/cn.ts`. If you add one to `@theme`,
-  add it there too — otherwise tailwind-merge reads it as a text colour and silently drops the real
+  add it there too. Otherwise tailwind-merge reads it as a text colour and silently drops the real
   colour class beside it (this once left every primary button with dark text on navy).
 
 Controls come from the shared primitives — do not hand-roll a button or an input:
 
 - `components/ui/Button.tsx` — `Button` (primary / secondary / ghost / destructive × sm / md / lg,
-  heights 32 / 40 / 48px) and `buttonClasses()` for the few `<Link>`s styled as buttons.
+  heights 32 / 40 / 44px) and `buttonClasses()` for the few `<Link>`s styled as buttons.
   **`Button` defaults to `type="button"`**; pass `type="submit"` explicitly on a form's submit.
 - `components/ui/Input.tsx` — `Input`, `Select`, and `FormField` (label + control + hint/error).
-- `components/ui/Badge.tsx` — the status chip. There is no separate `Chip`; parameterize this one.
+- `components/ui/Badge.tsx` — the status pill. There is no separate `Chip`; parameterize this one.
 
 ## Brand colors
 
-Status colors are defined once as CSS variables in `src/app/globals.css`, which is the single
-source of truth for palette values. Use the semantic tokens, never raw hex, so a re-theme stays a
-change to that one file.
+`src/app/globals.css` is the single source of truth for palette values, in both themes. Use the
+semantic tokens, never raw hex or `text-white`, so a re-theme stays a change to that one file.
 
-The palette follows the owner's vintage reference (#244855 teal-navy, #E64833 vermilion, #874F41
-brown, #90AEAD sage, #FBE9D0 cream). Surfaces are warm cream rather than white. **Token names are
-roles, not hues** — they predate this palette, so `brand-blue` is teal-navy. Do not rename them to
-match.
+**Token names are roles, not hues.** They predate Joe UI, so `brand-blue` is the navy
+primary/accent ink and `brand-brown` is "occupied". Do not rename them to match.
 
-| Token              | Use                                                                        |
-| ------------------ | -------------------------------------------------------------------------- |
-| `--brand-blue`     | primary (teal-navy): buttons, focus, the dashboard's collection card       |
-| `-blue-soft/-deep` | info chips, active nav item, links                                         |
-| `--brand-yellow`   | warning, payment due — ochre, derived to sit with the reference            |
-| `--brand-green`    | success, paid — muted sage-green, kept darker than `--brand-teal`          |
-| `--brand-red`      | danger, overdue (vermilion); use `-deep` for text, the base only for fills |
-| `--brand-brown`    | occupied, the billed series in charts                                      |
-| `--brand-teal`     | sage accent: progress fills, the บ้านพัก segment                           |
+**`brand-blue` and `brand-red` are inks, not fills.** In the dark theme they are light, for
+text on navy. A filled control uses the pairs that carry their own on-colour:
+`bg-action` + `text-on-action`, and `bg-danger` + `text-on-danger`.
+
+| Token                       | Use                                                     |
+| --------------------------- | ------------------------------------------------------- |
+| `--brand-blue`              | primary/accent ink: links, icons, active marks          |
+| `-blue-soft` / `-deep`      | selected fill (with `selection`), info chips; link text |
+| `--action`, `--on-action`   | filled primary buttons                                  |
+| `--danger`, `--on-danger`   | filled destructive buttons                              |
+| `--selection`               | Joe UI's champagne/bronze selected line or edge         |
+| `--hero` (+ `-title/-meta`) | the one gold hero figure per screen                     |
+| `--brand-yellow`            | warning, payment due                                    |
+| `--brand-green`             | positive, paid                                          |
+| `--brand-red`               | danger, overdue; use `-deep` for text on a `-soft` fill |
+| `--brand-brown`             | occupied (Joe UI's info hue)                            |
+| `--brand-teal`              | sea accent: progress fills, the บ้านพัก segment         |
 
 ## Floor plan geometry
 

@@ -44,8 +44,8 @@ export function ScenarioSwitcher({ currentScenario }: { currentScenario: TestSce
               className={cn(
                 'text-caption rounded-md border px-2.5 py-1.5 font-medium disabled:opacity-60',
                 currentScenario === scenario
-                  ? 'border-brand-blue bg-brand-blue text-white'
-                  : 'glass-surface border-border text-ink-muted hover:text-ink',
+                  ? 'border-selection bg-brand-blue-soft text-ink font-semibold'
+                  : 'bg-surface border-border text-ink-muted hover:text-ink',
               )}
             >
               {t(`testMode.scenarios.${scenario}`)}

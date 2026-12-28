@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { cn } from '@/lib/utils/cn';
 
-/** Content surface that follows the shared glass transparency preference. */
+/** Joe UI panel: an opaque surface with a hairline edge and 12 px corners. */
 export function Card({
   className,
   accent,
@@ -17,9 +17,9 @@ export function Card({
   return (
     <section
       className={cn(
-        'glass-surface overflow-hidden rounded-lg border',
+        'bg-surface overflow-hidden rounded-lg border',
         elevated ? 'border-border shadow-lg' : 'border-border',
-        accent && 'border-t-brand-blue border-t-2',
+        accent && 'border-t-selection border-t-2',
         className,
       )}
     >
@@ -47,7 +47,7 @@ export function CardHeader({
       )}
     >
       <div className="min-w-0">
-        <h2 className="text-ink font-display text-h4 font-medium">{title}</h2>
+        <h2 className="text-ink font-display text-h4">{title}</h2>
         {description ? <p className="text-ink-muted text-caption mt-1">{description}</p> : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}

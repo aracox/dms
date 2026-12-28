@@ -41,7 +41,7 @@ export default function AppError({
         <button
           type="button"
           onClick={reset}
-          className="bg-brand-blue hover:bg-brand-blue-deep mt-4 rounded-md px-3 py-2 text-sm font-medium text-white"
+          className="bg-action text-on-action hover:bg-action-hover mt-4 rounded-md px-4 py-2 text-sm font-semibold"
         >
           {t('common.back')}
         </button>

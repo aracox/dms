@@ -7,10 +7,13 @@
   "appearance": {
     "open": "เปิดการตั้งค่ารูปลักษณ์",
     "title": "รูปลักษณ์",
-    "transparency": "ความโปร่งใสของกระจก",
-    "solid": "ทึบ",
-    "clear": "โปร่ง",
-    "backgroundImage": "แสดงภาพพื้นหลัง",
+    "theme": "ธีม",
+    "themeSystem": "ตามระบบ",
+    "themeLight": "สว่าง",
+    "themeDark": "มืด",
+    "surface": "พื้นผิว",
+    "surfaceSolid": "ทึบ",
+    "surfaceGlass": "Liquid Glass",
     "hint": "บันทึกการตั้งค่ารูปลักษณ์บนอุปกรณ์นี้"
   },
   "nav": {

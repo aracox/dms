@@ -7,10 +7,13 @@
   "appearance": {
     "open": "Open appearance settings",
     "title": "Appearance",
-    "transparency": "Glass transparency",
-    "solid": "Solid",
-    "clear": "Clear",
-    "backgroundImage": "Show background image",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "surface": "Surface",
+    "surfaceSolid": "Solid",
+    "surfaceGlass": "Liquid Glass",
     "hint": "Appearance preferences are saved on this device."
   },
   "nav": {

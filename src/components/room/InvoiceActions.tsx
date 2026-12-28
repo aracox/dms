@@ -51,7 +51,7 @@ export function InvoiceActions({
       >
         <input type="hidden" name="invoice_id" value={invoiceId} />
         <input type="hidden" name="room_id" value={roomId} />
-        <span className="text-caption font-medium text-white">
+        <span className="text-caption text-brand-red-deep font-semibold">
           {t(isCancel ? 'billing.confirmCancelInvoice' : 'billing.confirmDeleteInvoice')}
         </span>
         <Button

@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils/cn';
 
 export type BadgeTone = 'neutral' | 'blue' | 'green' | 'yellow' | 'red';
 
-/** Tinted fill + matching deep ink, per the status chip spec (no border). */
+/** Joe UI badge: a tinted pill with its matching deep ink, no border. */
 const TONE_CLASSES: Record<BadgeTone, string> = {
   neutral: 'bg-surface-sunken text-ink-muted',
   blue: 'bg-brand-blue-soft text-brand-blue-deep',
@@ -33,8 +33,8 @@ export function Badge({
   return (
     <span
       className={cn(
-        'font-display inline-flex items-center gap-1 rounded-sm px-2 py-0.5',
-        'text-caption font-medium whitespace-nowrap',
+        'font-display inline-flex items-center gap-1 rounded-full px-2.5 py-0.5',
+        'text-caption font-semibold whitespace-nowrap',
         TONE_CLASSES[tone],
         className,
       )}

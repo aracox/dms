@@ -3,26 +3,22 @@ import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 
 /**
- * Compact desktop fields with clear borders and visible keyboard focus.
- *
- * One deliberate deviation from the spec: focus keeps the border at 1px and
- * leans on the ring for emphasis instead of thickening to 2px. A width change
- * on focus reflows the control's content by a pixel, which is distracting in
- * the dense meter/billing forms where fields sit shoulder to shoulder.
+ * Joe UI fields: a strong 1px edge, and on focus a 2px outline set 2px off it.
+ * The border itself never thickens, so dense meter/billing forms, where
+ * fields sit shoulder to shoulder, do not reflow by a pixel on focus.
  */
 const CONTROL_BASE = [
-  'glass-surface h-9 w-full rounded-md border px-3 py-1.5 text-body-sm text-ink',
-  'transition-colors duration-150',
+  'bg-surface h-10 w-full rounded-md border px-3 py-1.5 text-body-sm text-ink',
+  'transition-colors duration-[170ms]',
   'placeholder:text-ink-subtle',
-  'focus:outline-none focus:ring-3',
-  'disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-border disabled:[--glass-fill:var(--color-surface-sunken)]',
+  'focus:outline-2 focus:outline-offset-2 focus:outline-ink-muted',
+  '[&[readonly]]:bg-surface-muted [&[readonly]]:border-border',
+  'disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-ink-muted disabled:hover:border-border',
 ].join(' ');
 
 const CONTROL_TONE = {
-  default:
-    'border-border-strong hover:border-brand-blue focus:border-brand-blue focus:ring-brand-blue/20',
-  error:
-    'border-brand-red hover:border-brand-red focus:border-brand-red focus:ring-brand-red/25 [--glass-fill:var(--color-brand-red-soft)]',
+  default: 'border-border-strong hover:border-brand-blue-deep',
+  error: 'border-brand-red hover:border-brand-red focus:outline-brand-red',
 } as const;
 
 function controlClasses(invalid: boolean | undefined, className: string | undefined) {
@@ -100,7 +96,7 @@ export function FormField({
 }) {
   return (
     <div className={cn('min-w-0', className)}>
-      <label htmlFor={htmlFor} className="text-ink-muted text-caption mb-1 block font-medium">
+      <label htmlFor={htmlFor} className="text-ink text-body-sm mb-1.5 block font-semibold">
         {label}
         {required ? (
           <span className="text-brand-red-deep ml-0.5" aria-hidden="true">

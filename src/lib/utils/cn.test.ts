@@ -14,9 +14,10 @@ describe('cn', () => {
     expect(cn('text-caption', 'text-body-sm')).toBe('text-body-sm');
   });
 
-  it('gives the primary button white text at every size', () => {
+  it("keeps the filled buttons' on-colour at every size", () => {
     for (const size of ['sm', 'md', 'lg'] as const) {
-      expect(buttonClasses('primary', size).split(' ')).toContain('text-white');
+      expect(buttonClasses('primary', size).split(' ')).toContain('text-on-action');
+      expect(buttonClasses('destructive', size).split(' ')).toContain('text-on-danger');
     }
   });
 });

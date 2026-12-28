@@ -24,18 +24,19 @@ import type { LineBill } from './bill';
  *   decomposition ํ + า, which renders identically.
  *
  * An image cannot read CSS variables, so the palette is repeated from
- * src/app/globals.css (brand-blue, surface, ink, ...). Keep them in step.
+ * src/app/globals.css (Joe UI light: brand-blue, surface, ink, ...). Keep them
+ * in step.
  */
 
 const COLOR = {
-  brand: '#244855',
-  brandSoft: '#e3ecec',
-  surface: '#fffcf7',
-  sunken: '#f2e4d0',
-  ink: '#1d2f36',
-  inkMuted: '#4a575c',
-  border: '#ead9c3',
-  redDeep: '#b3301d',
+  brand: '#0d1b32',
+  brandSoft: '#c2d1e2',
+  surface: '#ffffff',
+  sunken: '#eef2f6',
+  ink: '#0d1b32',
+  inkMuted: '#495b70',
+  border: '#dadfe5',
+  redDeep: '#91273c',
 } as const;
 
 const WIDTH = 1040;

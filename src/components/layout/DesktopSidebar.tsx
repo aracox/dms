@@ -16,7 +16,9 @@ export function DesktopSidebar({ role }: { role: AppRole | null }) {
   const { hidden } = useSidebar();
 
   return (
-    <aside className={cn('app-sidebar hidden shrink-0 py-3 lg:block', hidden ? 'px-2' : 'px-3')}>
+    <aside
+      className={cn('app-sidebar glass hidden shrink-0 py-3 lg:block', hidden ? 'px-2' : 'px-3')}
+    >
       <div
         className={cn(
           'mb-4 flex min-h-8 items-center gap-2',

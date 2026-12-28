@@ -1,39 +1,39 @@
 import type { Metadata } from 'next';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Google_Sans_Code } from 'next/font/google';
-import localFont from 'next/font/local';
+import { Inter, JetBrains_Mono, Noto_Sans_Thai } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
 
 import { NativeValidationMessages } from '@/components/ui/NativeValidationMessages';
 import { routing } from '@/i18n/routing';
-import { BACKGROUND_IMAGE_INIT_SCRIPT } from '@/lib/appearance/glass';
+import { APPEARANCE_INIT_SCRIPT } from '@/lib/appearance/appearance';
 
 import '../globals.css';
 
-// The reference's Prompt files carry both Thai and Latin glyphs.
-const prompt = localFont({
-  src: [
-    { path: '../../../assets/fonts/prompt-regular.ttf', weight: '400', style: 'normal' },
-    { path: '../../../assets/fonts/prompt-medium.ttf', weight: '500', style: 'normal' },
-    { path: '../../../assets/fonts/prompt-semibold.ttf', weight: '600', style: 'normal' },
-  ],
+// Joe UI type: Inter for Latin and figures, Noto Sans Thai for Thai (the
+// stack falls through per glyph), JetBrains Mono for codes and numbers.
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
-  variable: '--font-prompt',
+  variable: '--font-inter',
 });
 
-/**
- * Meter readings, invoice numbers, card UIDs. The monospace member of the same
- * family, so the mono face is tonally consistent with the text face. It has no
- * Thai subset, which is fine -- everything set in mono here is digits and IDs.
- */
-const googleSansCode = Google_Sans_Code({
-  subsets: ['latin'],
-  weight: ['400'],
+const notoThai = Noto_Sans_Thai({
+  subsets: ['thai'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
-  variable: '--font-google-sans-code',
+  variable: '--font-noto-thai',
+});
+
+/** Meter readings, invoice numbers, card UIDs: digits and IDs only. */
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  display: 'swap',
+  variable: '--font-jetbrains',
 });
 
 export function generateStaticParams() {
@@ -77,12 +77,12 @@ export default async function LocaleLayout({
     // own attributes, not for the tree inside them.
     <html
       lang={locale}
-      className={`${prompt.variable} ${googleSansCode.variable}`}
+      className={`${inter.variable} ${notoThai.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased" suppressHydrationWarning>
-        <Script id="background-image-preference" strategy="beforeInteractive">
-          {BACKGROUND_IMAGE_INIT_SCRIPT}
+        <Script id="appearance-preference" strategy="beforeInteractive">
+          {APPEARANCE_INIT_SCRIPT}
         </Script>
         <NextIntlClientProvider>
           <NativeValidationMessages />

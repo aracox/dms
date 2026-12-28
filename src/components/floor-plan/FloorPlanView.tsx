@@ -198,7 +198,7 @@ export function FloorPlanView({
                       'flex min-h-12 flex-col items-start justify-center rounded-lg border px-4 py-1.5 text-left transition-colors',
                       'disabled:cursor-not-allowed disabled:opacity-35',
                       isActive
-                        ? 'border-brand-blue bg-brand-blue text-white'
+                        ? 'border-selection bg-brand-blue-soft text-ink shadow-[inset_3px_0_var(--color-selection)]'
                         : 'bg-surface border-border text-ink enabled:hover:bg-surface-sunken',
                     )}
                   >
@@ -209,7 +209,7 @@ export function FloorPlanView({
                       <span
                         className={cn(
                           'text-[11px]',
-                          isActive ? 'text-white/80' : 'text-ink-subtle',
+                          isActive ? 'text-ink-muted' : 'text-ink-subtle',
                         )}
                       >
                         {summary}

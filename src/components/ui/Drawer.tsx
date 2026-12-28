@@ -59,7 +59,7 @@ export function Drawer({
         <Button
           variant="ghost"
           size="sm"
-          className="size-8 px-0"
+          className="size-10 rounded-full px-0"
           onClick={onClose}
           aria-label={closeLabel}
         >
@@ -67,7 +67,7 @@ export function Drawer({
         </Button>
       </header>
 
-      <div className="glass-surface min-h-0 flex-1 overflow-y-auto p-4">{children}</div>
+      <div className="min-h-0 flex-1 overflow-y-auto p-4">{children}</div>
 
       {footer ? <footer className="border-border border-t px-4 py-3">{footer}</footer> : null}
     </dialog>

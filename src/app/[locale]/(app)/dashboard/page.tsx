@@ -332,37 +332,41 @@ export default async function DashboardPage({
 
         <section
           aria-labelledby="collection-heading"
-          className="glass-surface flex flex-col gap-4 rounded-xl p-5 text-white shadow-lg [--glass-fill:var(--color-brand-blue)]"
+          className="bg-surface border-border flex flex-col gap-4 rounded-lg border p-5"
         >
           <h2
             id="collection-heading"
-            className="font-display text-body-sm font-medium text-white/80"
+            className="text-hero-title font-display text-body-sm font-semibold"
           >
             {t('dashboard.collectedHeading', {
               month: formatBillingMonth(finance.billing_month, typedLocale),
             })}
           </h2>
           <div>
-            <p className="font-display text-[40px] leading-tight font-semibold tabular-nums">
+            {/* Joe UI hero: the one gold number on the screen. */}
+            <p className="text-hero font-display text-[40px] leading-tight font-bold tabular-nums">
               {money(finance.collected_this_month)}
             </p>
-            <p className="text-body-sm text-white/80">
+            <p className="text-hero-meta text-body-sm">
               {t('dashboard.collectedOf', { amount: money(finance.invoiced_total) })}
             </p>
           </div>
           <div className="flex flex-col gap-1.5">
-            <div className="h-2.5 overflow-hidden rounded-full bg-white/20" aria-hidden="true">
+            <div
+              className="bg-surface-sunken h-2.5 overflow-hidden rounded-full"
+              aria-hidden="true"
+            >
               <div
                 className="bg-brand-teal h-full rounded-full"
                 style={{ width: `${Math.min(rate, 100)}%` }}
               />
             </div>
             <div className="text-caption flex flex-wrap justify-between gap-2">
-              <span className="font-semibold">{rate}%</span>
+              <span className="text-ink font-mono font-medium">{rate}%</span>
               <span
                 className={cn(
                   'font-medium',
-                  finance.outstanding > 0 ? 'text-brand-red-soft' : 'text-brand-green-soft',
+                  finance.outstanding > 0 ? 'text-brand-red-deep' : 'text-brand-green-deep',
                 )}
               >
                 {balanceNote}
@@ -371,7 +375,7 @@ export default async function DashboardPage({
           </div>
 
           {view === 'all' ? (
-            <ul className="flex flex-col gap-2.5 border-t border-white/20 pt-4">
+            <ul className="border-border flex flex-col gap-2.5 border-t pt-4">
               {PROPERTY_SEGMENTS.map((segment) => {
                 const segmentRate = collectionRate(financeBySegment[segment]);
                 return (
@@ -379,9 +383,9 @@ export default async function DashboardPage({
                     key={segment}
                     className="text-caption grid grid-cols-[4.5rem_minmax(0,1fr)_3.5rem] items-center gap-3"
                   >
-                    <span className="text-white/80">{t(`segment.${segment}`)}</span>
+                    <span className="text-ink-muted">{t(`segment.${segment}`)}</span>
                     <span
-                      className="h-1.5 overflow-hidden rounded-full bg-white/20"
+                      className="bg-surface-sunken h-1.5 overflow-hidden rounded-full"
                       aria-hidden="true"
                     >
                       <span
@@ -389,7 +393,9 @@ export default async function DashboardPage({
                         style={{ width: `${Math.min(segmentRate, 100)}%` }}
                       />
                     </span>
-                    <span className="text-right font-semibold tabular-nums">{segmentRate}%</span>
+                    <span className="text-ink text-right font-mono font-medium">
+                      {segmentRate}%
+                    </span>
                   </li>
                 );
               })}
@@ -397,16 +403,18 @@ export default async function DashboardPage({
           ) : null}
 
           <div className="mt-auto flex flex-col gap-2">
-            <div className="flex items-baseline justify-between gap-3 rounded-lg bg-white/10 px-3.5 py-3">
-              <span className="text-caption text-white/80">{t('dashboard.expectedRevenue')}</span>
-              <span className="text-body font-semibold tabular-nums">
+            <div className="bg-surface-muted flex items-baseline justify-between gap-3 rounded-md px-3.5 py-3">
+              <span className="text-ink-muted text-caption">{t('dashboard.expectedRevenue')}</span>
+              <span className="text-ink text-body font-semibold tabular-nums">
                 {money(finance.expected_rent)}
               </span>
             </div>
             {/* Held for tenants and refunded at move-out: shown apart from income. */}
-            <div className="flex items-baseline justify-between gap-3 rounded-lg bg-white/10 px-3.5 py-3">
-              <span className="text-caption text-white/80">{t('dashboard.depositsHeld')}</span>
-              <span className="text-body font-semibold tabular-nums">{money(depositsHeld)}</span>
+            <div className="bg-surface-muted flex items-baseline justify-between gap-3 rounded-md px-3.5 py-3">
+              <span className="text-ink-muted text-caption">{t('dashboard.depositsHeld')}</span>
+              <span className="text-ink text-body font-semibold tabular-nums">
+                {money(depositsHeld)}
+              </span>
             </div>
           </div>
         </section>

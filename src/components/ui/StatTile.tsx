@@ -13,20 +13,14 @@ const TONE_ACCENT: Record<StatTone, string> = {
   brown: 'text-brand-brown-deep',
 };
 
-/**
- * Soft fill + edge for `tinted` tiles. Neutral stays on the plain surface.
- *
- * Every tone is a `glass-surface` with its colour as the glass fill: that
- * follows the transparency setting, and it keeps the background-image
- * backplates (globals.css), which skip glass surfaces, off the tile's labels.
- */
+/** Soft fill + edge for `tinted` tiles. Neutral stays on the plain surface. */
 const TONE_SURFACE: Record<StatTone, string> = {
-  neutral: 'glass-surface border-border',
-  blue: 'glass-surface [--glass-fill:var(--color-brand-blue-soft)] border-brand-blue/15',
-  green: 'glass-surface [--glass-fill:var(--color-brand-green-soft)] border-brand-green/20',
-  yellow: 'glass-surface [--glass-fill:var(--color-brand-yellow-soft)] border-brand-yellow/35',
-  red: 'glass-surface [--glass-fill:var(--color-brand-red-soft)] border-brand-red/25',
-  brown: 'glass-surface [--glass-fill:var(--color-brand-brown-soft)] border-brand-brown/20',
+  neutral: 'bg-surface border-border',
+  blue: 'bg-brand-blue-soft border-brand-blue/15',
+  green: 'bg-brand-green-soft border-brand-green/25',
+  yellow: 'bg-brand-yellow-soft border-brand-yellow/35',
+  red: 'bg-brand-red-soft border-brand-red/25',
+  brown: 'bg-brand-brown-soft border-brand-brown/25',
 };
 
 /**
@@ -64,7 +58,7 @@ export function StatTile({
       </div>
       <p
         className={cn(
-          'mt-2 min-w-0 text-2xl leading-8 font-medium break-words tabular-nums',
+          'mt-2 min-w-0 text-2xl leading-8 font-semibold break-words tabular-nums',
           TONE_ACCENT[tone],
         )}
       >

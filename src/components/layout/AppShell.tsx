@@ -9,8 +9,8 @@ import type { AppRole } from '@/types/database';
 
 import { AppFrame } from './AppFrame';
 import { AppLogo } from './AppLogo';
+import { AppearanceSettings } from './AppearanceSettings';
 import { DesktopSidebar } from './DesktopSidebar';
-import { GlassSettings } from './GlassSettings';
 import { LocaleSwitcher } from './LocaleSwitcher';
 import { MobileNavigation } from './MobileNavigation';
 import { RouteChangeIndicator } from './RouteChangeIndicator';
@@ -59,7 +59,7 @@ export async function AppShell({
               <div className="flex shrink-0 items-center gap-1.5 sm:gap-4">
                 <LocaleSwitcher />
                 <UserMenu name={profile.full_name} email={profile.email} role={profile.role} />
-                <GlassSettings />
+                <AppearanceSettings />
               </div>
             </div>
           </header>
@@ -97,7 +97,7 @@ export function PageHeader({
 }) {
   return (
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-      <div className="text-backdrop min-w-0 rounded-md">
+      <div className="min-w-0">
         <h1 className="text-ink font-display text-h2">{title}</h1>
         {description ? <p className="text-ink-muted text-caption mt-1">{description}</p> : null}
       </div>
